@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Invoice</title>
+    <style>
+      /* Add any necessary styles for the invoice page here */
+      table,th,td{
+        border: 1px solid black;
+        border-collapse: collapse;
+        padding: 10px;
+      }
+    </style>
+      <script> 
+        function printDiv() { 
+            var divContents = document.getElementById("div_print").innerHTML; 
+            var a = window.open('', '', 'height=500, width=500'); 
+            a.document.write(divContents); 
+            a.document.close(); 
+            a.print(); 
+        } 
+    </script> 
+    <body onload="printDiv()">
+    <div id="div_print" >
+        
+  </head>
+
+    <center>
+      <div style="border:1px solid black; width: 600px;border-radius: 5px;">
+    <header>
+      
+      
+      <h1>Invoice</h1>
+      <p style="font-size: 25px;font-weight: bold;">PetZone</p>
+    </header>
+    <main>
+      <section>
+        {% if data['res'] %}
+        <p style="font-size: 20px;font-style: bold;">Bill To:{{data['res'][0]['customer_fname']}}  {{data['res'][0]['customer_lname']}}</p>
+        
+      </section>
+      <section>
+        <h2>Details:</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Description</th>
+              <th>quantity</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{data['res'][0]['product_name']}}</td>
+              <td>{{data['res'][0]['product_description']}}</td>
+              <td>{{data['res'][0]['quantity']}}</td>
+              <td>{{data['res'][0]['total_price']}}</td>
+            </tr>
+            
+            <tr>
+              <td colspan="3">Subtotal:</td>
+              <td>Rs.{{data['res'][0]['total_price']}}</td>
+            </tr>
+      
+          </tbody>
+        </table>
+        {% endif %}
+      </section>
+    </main>
+    <footer>
+     
+    </footer>
+  </div>
+  </center>
+  </div>
+  </body>
+</html>

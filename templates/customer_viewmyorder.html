@@ -1,0 +1,55 @@
+{% include 'customerheader.html'%}
+
+
+<section id="hero">
+    <div class="hero-container">
+      <h3>Welcome to <strong>PetZone</strong></h3>
+<center>
+	<h1 style="color: white">view My Bookings</h1>
+	<form>
+		<table class="table" style="width: 700px;color: white">
+			<tr>
+				<th>sino</th>
+				<th>category</th>
+				<th>SubCategory</th>
+				
+
+				
+				<th>Name</th>
+				<th>Description</th>
+				<th> Image</th>
+				<th> price</th>
+				<th>quantity</th>
+				<th>Status</th>
+				
+				
+				
+			</tr>
+			{% for row in data['myorder']%}
+    	<tr>
+    		<td>{{loop.index}}</td>
+    		<td>{{row['category_name']}}</td>
+    		<td>{{row['subcategory_name'] }}</td>
+    	
+    		<td>{{row['product_name']}}</td>
+    		<td>{{row['product_description'] }}</td>
+    		<td><img src="/{{row['product_image'] }}" height="100" width="100"></td>
+    		<td>{{row['total_price']}}</td>
+    		
+    		<td>{{row['quantity'] }}</td>
+    		<td>{{row['order_status']}}</td>
+			{% if row['order_status']!='pending' %}
+    	<td><a href="/invoice?omid={{row['order_master_id']}}&amnt={{row['total_price']}}" class="btn btn-success">Invoice</a></td>
+    		{% endif %}
+   
+    		
+    	</tr>
+    	{% endfor %}
+
+    
+		</table>
+	</form>
+</center>
+
+</div></div></div></div></section>
+{% include 'footer.html'%}

@@ -1,0 +1,78 @@
+
+
+<script>
+    function downloadCSV() {
+      // Get the table data
+      var data = [];
+      var headers = [];
+      var table = document.querySelector('table');
+      var rows = table.querySelectorAll('tr');
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var rowData = [];
+        var cells = row.querySelectorAll('td, th');
+        for (var j = 0; j < cells.length; j++) {
+          var cell = cells[j];
+          rowData.push(cell.textContent.trim());
+          if (i === 0) {
+            headers.push(cell.textContent.trim());
+          }
+        }
+        data.push(rowData);
+      }
+    
+      // Convert the data to CSV
+      var csv = headers.join(',') + '\n';
+      for (var i = 0; i < data.length; i++) {
+        csv += data[i].join(',') + '\n';
+      }
+    
+      // Download the CSV file
+      var downloadLink = document.createElement('a');
+      downloadLink.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv));
+      downloadLink.setAttribute('download', 'sales_report.csv');
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+    }
+    </script>
+    
+    <body>
+      <div id="div_print">
+        <center>
+          <h1 style="padding-top: 30px;font-size: 60px">Sales Report</h1>
+          <button onclick="downloadCSV()">Download CSV</button>
+          <table class="table" style="width: 1000px;color: black;font-style: italic;font-family: monospace;font-size: 22px" border="5">
+            <thead>
+              <tr>
+                <th>sino</th>
+                <th>Vendor</th>
+                <th>category</th>
+                <th>SubCategory</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Image</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in data['r']%}
+              <tr>
+                <td>{{loop.index}}</td>
+                <td>{{row['customer_fname']}}</td>
+                <td>{{row['category_name']}}</td>
+                <td>{{row['subcategory_name'] }}</td>
+                <td>{{row['product_name']}}</td>
+                <td>{{row['product_description'] }}</td>
+                <td><img src="/{{row['product_image'] }}" height="100" width="100"></td>
+                <td>{{row['total']}}</td>
+                <td>{{row['quantity'] }}</td>
+                <td>{{row['p_status']}}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </center>
+      </div>
+    </body>

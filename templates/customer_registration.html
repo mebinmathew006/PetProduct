@@ -1,0 +1,250 @@
+{% include 'publicheader.html' %}
+<center>
+
+
+
+
+    <!-- ======= Hero Section ======= -->
+<section id="hero">
+<div class="hero-container">
+    
+<h3>REGISTRATION</h3>
+<form method="post">
+    <table style="width: 800px;color: white">
+        <tr>
+            <th>First Name </th>
+            <td><input type="text" name="fname" class="form-control" style="margin-bottom: 10px;height: 30px;" id="" required></td>
+        </tr>
+        <tr>
+            <th>Last Name </th>
+            <td><input type="text" name="lname"class="form-control" style="margin-bottom: 10px;height: 30px;" id="" required></td>
+        </tr>
+        <tr style="margin-bottom: 10px;">
+            <th>Gender </th>
+            <td ><input type="radio" name="gender" id="" value="female">Female
+                <input type="radio" name="gender" id="" value="male">Male
+                <input type="radio" name="gender" id="" value="others">Others
+            </td>
+        </tr>
+        <tr>
+            <th>Phone number </th>
+            <td><input type="text" pattern="[6-9]{1}[0-9]{9}"class="form-control" style="margin-bottom: 10px;height: 30px;" name="phone" required></td>
+        </tr>
+        <tr>
+            <th>Email </th>
+            <td> <input type="email" name="mail"class="form-control" style="margin-bottom: 10px;height: 30px;" required></td>
+        </tr>
+        <tr>
+            <th>Dob </th>
+            <td> <input type="date" name="dob"class="form-control" style="margin-bottom: 10px;height: 30px;" required></td>
+        </tr>
+        <tr>
+            <th>House name </th>
+            <td><input type="text" name="hname"class="form-control" style="margin-bottom: 10px;height: 30px;" required></td>
+        </tr>
+        <tr>
+            <th>State </th>
+            <td> <input type="text" name="state" class="form-control" style="margin-bottom: 10px;height: 30px;"required></td>
+        </tr>
+        <tr>
+            <th>City </th>
+            <td> <input type="text" name="city"class="form-control" style="margin-bottom: 10px;height: 30px;" required></td>
+        </tr>
+        <tr>
+            <th>Street </th>
+            <td> <input type="text" name="street"class="form-control" style="margin-bottom: 10px;height: 30px;" required></td>
+        </tr>
+        <tr>
+            <th>Pincode </th>
+            <td> <input type="text" name="pin" class="form-control" style="margin-bottom: 10px;height: 30px;"required></td>
+        </tr>
+       
+        <tr>
+            <th>Username </th>
+            <td> <input type="email" name="uname"class="form-control" style="margin-bottom: 10px;height: 30px;"required></td>
+        </tr>
+        <tr>
+            <th>Password </th>
+            <td> <input type="password" name="pwd"class="form-control" style="margin-bottom: 10px;height: 30px;" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required></td>
+        </tr>
+        <tr>
+            
+            <td colspan="2"><input type="submit" value="REGISTER"class="btn-get-started scrollto" style="background:transparent; width: 200px;" name="submit"></td>
+        </tr>
+    </table>
+</form>
+
+<!-- <a href="#about" class="btn-get-started scrollto">Get Started</a> -->
+</div>
+</section><!-- End Hero -->			
+
+
+
+<script src="
+https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js">
+    </script>
+<script>
+    $(function() {
+        $("input[name='fname']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+        $("input[name='lname']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+        // $("input[name='dob']").on('input', function(e) {
+        //     $(this).val($(this).val().replace(/[^0-9/]/g, ''));
+
+        // });
+        
+        $("input[name='phone']").on('input', function(e) {
+        	$(this).val($(this).val().replace(/[^0-9]/g, ''));
+            
+        });
+        $("input[name='pin']").on('input', function(e) {
+        	$(this).val($(this).val().replace(/[^0-9]/g, ''));
+            
+        });
+        $("input[name='mail']").on('input', function(e) {
+              var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{1,}/.test(this.value);
+                if(!re) {
+                    $('#eerror').show();
+                } else {
+                    $('#eerror').hide();
+                }
+
+        });
+        $("input[name='hname']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z0-9()/. ]/g, ''));
+
+        });
+        $("input[name='pl']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+            
+        $("input[name='pwd']").on('input', function(e) {
+        	$(this).val($(this).val().replace(/[^0-9A-Za-z@/. ]/g, ''));
+            
+        });
+    });
+
+
+
+   var check = function() {
+  if (document.getElementById('password').value ==
+    document.getElementById('confirm_password').value) {
+    document.getElementById('message').style.color = 'green';
+    document.getElementById('message').innerHTML = 'matching';
+  } else {
+    document.getElementById('message').style.color = 'red';
+    document.getElementById('message').innerHTML = 'not matching';
+  }
+}
+</script>
+
+
+
+
+   
+
+
+
+</div>
+
+       
+</div>
+</div>
+</div>
+</section>
+
+
+
+
+</center>
+
+
+
+
+
+<script src="
+https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js">
+    </script>
+<script>
+    $(function() {
+        $("input[name='fname']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+        $("input[name='lname']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+		$("input[name='hno']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+		$("input[name='street']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+		$("input[name='city']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+		$("input[name='state']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+        // $("input[name='dob']").on('input', function(e) {
+        //     $(this).val($(this).val().replace(/[^0-9/]/g, ''));
+
+        // });
+        
+        $("input[name='num']").on('input', function(e) {
+        	$(this).val($(this).val().replace(/[^0-9]/g, ''));
+            
+        });
+        $("input[name='pin']").on('input', function(e) {
+        	$(this).val($(this).val().replace(/[^0-9]/g, ''));
+            
+        });
+        $("input[name='email']").on('input', function(e) {
+              var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{1,}/.test(this.value);
+                if(!re) {
+                    $('#eerror').show();
+                } else {
+                    $('#eerror').hide();
+                }
+
+        });
+        $("input[name='address']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z0-9()/. ]/g, ''));
+
+        });
+        $("input[name='pl']").on('input', function(e) {
+            $(this).val($(this).val().replace(/[^A-Za-z ]/g, ''));
+
+        });
+            
+        $("input[name='pwd']").on('input', function(e) {
+        	$(this).val($(this).val().replace(/[^0-9A-Za-z@/. ]/g, ''));
+            
+        });
+    });
+
+
+
+   var check = function() {
+  if (document.getElementById('password').value ==
+    document.getElementById('confirm_password').value) {
+    document.getElementById('message').style.color = 'green';
+    document.getElementById('message').innerHTML = 'matching';
+  } else {
+    document.getElementById('message').style.color = 'red';
+    document.getElementById('message').innerHTML = 'not matching';
+  }
+}
+</script>
+{% include 'footer.html' %}

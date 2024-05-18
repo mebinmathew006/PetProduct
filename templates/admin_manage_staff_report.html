@@ -1,0 +1,73 @@
+{% include 'admin_header.html'%}
+
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <h3>Welcome to <strong>PetZone</strong></h3>
+    
+	  <h2 style="margin-top: 20px;font-size: 40px;">STAFF REPORT</h2>
+<form method="post" >
+        <table class="table" style="width:600px; color: white;">
+
+  
+       <!-- <td style="color: white"><input type="date" name="daily" class="form-control"> DAILY </td>
+        <td  style="color: white"> <input type="month" name="monthly" class="form-control"> MONTHLY </td> -->
+        <td  style="color: white"> <input type="text" name="customer" class="form-control" placeholder="Search by Staff"> STAFF </td>
+
+     <tr>
+       <td align="center" colspan="5"><input type="submit" name="sale" class="btn btn-success" value="SEARCH"></td>
+      </tr>
+    
+
+      </tr>
+    </table>
+  </form>
+</center>
+
+</div></div></div></div></section>
+<center>
+	<h1>view Staff Report</h1>
+	  <h2><a class="btn btn-success" href="admin_staffreport">print</a></h2>
+	<form>
+
+		<table class="table" style="width: 500px">
+			<tr>
+				<th>sino</th>
+					<th>Staff</th>
+			
+			
+
+				
+			
+				<th>House Name</th>
+                <th>Street</th>
+				<th>City</th>
+				<th> Email</th>
+				<th> Phone</th>
+				
+				
+				
+			</tr>
+			{% for row in data['report']%}
+    	<tr>
+    		<td>{{loop.index}}</td>
+    		<td>{{row['staff_fname']}}  {{row['staff_fname']}}</td>
+    	
+    		<td>{{row['staff_house_name'] }}</td>
+            <td>{{row['staff_street']}}</td>
+            <td>{{row['staff_city']}}</td>
+    	
+    		<td>{{row['staff_email']}}</td>
+            <td>{{row['staff_phone']}}</td>
+    		
+    		
+    		
+   
+    		
+    	</tr>
+    	{% endfor %}
+   
+		</table>
+	</form>
+</center>
+{% include 'footer.html'%}

@@ -1,0 +1,43 @@
+{% include 'staffheader.html'%}
+<center>
+	<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <h3>Welcome to <strong>PetZone</strong></h3>
+      <h1>You Pet deserves more Care</h1>
+      <h2>A variety of animal supplies and pet accessories are also sold in pet shops.</h2>
+    </div>
+  </section><!-- End Hero -->
+	<h1>view payment</h1>
+	<form>
+		<table class="table" style="width: 500px">
+			<tr>
+				<th>sino</th>
+				
+				
+				<th>Name</th>
+				<th>Amount</th>
+				<th>status</th>
+				<th>date</th>
+				
+				
+			</tr>
+			{% for row in data['paymentview']%}
+    	<tr>
+    		<td>{{loop.index}}</td>
+    		<td>{{row['customer_fname']}}</td>
+    		<td>{{row['amount'] }}</td>
+    		<td>{{row['order_status']}}</td>
+    		<td>{{row['date']}}</td>
+    		
+    		
+    	
+      
+    		
+    	</tr>
+    	{% endfor %}
+   
+		</table>
+	</form>
+</center>
+{% include 'footer.html'%}

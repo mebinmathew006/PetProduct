@@ -1,0 +1,70 @@
+{% include 'staffheader.html'%}
+
+
+
+<style>
+    /* input[type=text] {
+border: none;
+border-bottom: 2px solid red;
+} */
+</style>
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+<div class="hero-container">
+    <h3>Welcome to <strong>PetZone</strong></h3>
+    <h1>You Pet deserves more Care</h1>
+    <h2>A variety of animal supplies and pet accessories are also sold in pet shops.</h2>
+  <a href="#about" class="btn-get-started scrollto">Purchase Details</a>
+</div>
+</section><!-- End Hero -->
+
+<section id="about" class="about"> 
+<center>
+<h1>View Purchase</h1>   
+<form method="post" >
+        <table class="table" style="width:600px;">
+
+	
+			<tr>
+				<th>sino</th>
+				<th>Vendor</th>
+				<th>category</th>
+				<th>SubCategory</th>
+				
+				
+				<th>Name</th>
+				<th>Description</th>
+				<th> Image</th>
+				<th> price</th>
+				<th>quantity</th>
+				<th>Status</th>
+				
+				
+			</tr>
+			{% for row in data['purchaseview']%}
+    	<tr>
+    		<td>{{loop.index}}</td>
+    		<td>{{row['vendor_name']}}</td>
+    		<td>{{row['category_name']}}</td>
+    		<td>{{row['subcategory_name'] }}</td>
+    	
+    		<td>{{row['product_name']}}</td>
+    		<td>{{row['product_description'] }}</td>
+    		<td><img src="/{{row['product_image'] }}" height="100" width="100"></td>
+    		<td>{{row['total']}}</td>
+    		
+    		<td>{{row['quantity'] }}</td>
+    		<td>{{row['p_status']}}</td>
+    		<td><a href="staff_view_p_payment?oid={{row['purchase_master_id']}}">View Payment</a></td>
+    		
+   
+    		
+    	</tr>
+    	{% endfor %}
+   
+		</table>
+	</form>
+</center>
+
+</div></div></div></div></section>
+{% include 'footer.html'%}

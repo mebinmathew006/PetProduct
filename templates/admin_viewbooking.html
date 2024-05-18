@@ -1,0 +1,58 @@
+{% include 'admin_header.html'%}
+
+
+
+<center>
+
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      
+<h2 style="margin-top: 60px;font-size: 40px;">VIEW BOOKING</h2>
+<form method="post" >
+        <table class="table" style="width:600px; color: white;">
+
+	
+			<tr>
+				<th>sino</th>
+				<th>Customer</th>
+				<th>category</th>
+				<th>SubCategory</th>
+				
+				
+				<th>Name</th>
+				<th>Description</th>
+				<th> Image</th>
+				<th> price</th>
+				<th>quantity</th>
+				<th>Status</th>
+				
+				
+			</tr>
+			{% for row in data['bookingview']%}
+    	<tr>
+    		<td>{{loop.index}}</td>
+    		<th>{{row['customer_fname']}}</th>
+    		<td>{{row['category_name']}}</td>
+    		<td>{{row['subcategory_name'] }}</td>
+    	
+    		<td>{{row['product_name']}}</td>
+    		<td>{{row['product_description'] }}</td>
+    		<td><img src="/{{row['product_image'] }}" height="100" width="100"></td>
+    		<td>{{row['total_price']}}</td>
+    		
+    		<td>{{row['quantity'] }}</td>
+    		<td>{{row['order_status']}}</td>
+    		<td><a href="admin_view_payment?oid={{row['order_master_id']}}">View Payment</a></td>
+    		
+   
+    		
+    	</tr>
+    	{% endfor %}
+   
+		</table>
+	</form>
+</center>
+
+</div></div></div></div></section>
+{% include 'footer.html'%}

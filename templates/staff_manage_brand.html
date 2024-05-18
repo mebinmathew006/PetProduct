@@ -1,0 +1,90 @@
+{% include 'staffheader.html'%}
+
+
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <h3>Welcome to <strong>PetZone</strong></h3>
+	  <form method="post" >
+		
+	  {% if data['categoryupdate'] %}
+	  <h2 style="margin-top: 20px;font-size: 40px;">UPDATE BRAND</h2>
+        <table class="table" style="width:600px; color: white;">
+
+		<tr>
+			<th>Name</th>
+			<td><input type="text" required="" class="form-control" value="{{data['categoryupdate'][0]['brand_name'] }}" name="fname"></td>
+		</tr>
+		
+		
+		<tr>
+			<th>Description</th>
+			<td><textarea name="dis" required="" class="form-control">{{data['categoryupdate'][0]['brand_desc']}}</textarea></td>
+		</tr>
+		
+		
+		<td align="center" colspan="2"><input type="submit" name="update" value="submit" class="btn btn-success"></td>
+	</table>
+{% else %}
+<h2 style="margin-top: 20px;font-size: 40px;">ADD brand</h2>
+        <table class="table" style="width:600px; color: white;">
+		<tr>
+			<th>Name</th>
+			<td><input type="text" required="" class="form-control" name="fname"></td>
+		</tr>
+		
+		
+		<tr>
+			<th>Description</th>
+			<td><textarea name="dis" required="" class="form-control"></textarea></td>
+		</tr>
+		
+		
+		<td align="center" colspan="2"><input type="submit" name="category" value="submit" class="btn btn-success"></td>
+	</table>
+{% endif %}
+</form>
+</center>
+              
+	
+				</div>
+			</div>
+		</div>
+
+		</div>
+</section>
+<center>
+	<h1>view Brand</h1>
+	<form>
+		<table class="table" style="width: 500px">
+			<tr>
+				<th>sino</th>
+				<th>Name</th>
+				<th>Description</th>
+				
+				
+			</tr>
+	{% for row in data['categoryview']%}
+    	<tr>
+    		<td>{{loop.index}}</td>
+    		<td>{{row['brand_name']}}</td>
+    		<td>{{row['brand_desc'] }}</td>
+    	
+    		{% if row ['brand_status']=="1"%}
+
+            <td><a class="btn btn-success" href="?action=inactive&cid={{row['brand_id']}}">InActive</a></td>
+           
+{% elif row ['brand_status']=="0"%}
+    			<td><a class="btn btn-success" href="?action=active&cid={{row['brand_id']}}">Active</a></td>
+    	
+   	{% endif %}
+    		<td><a class="btn btn-success" href="?action=update&cid={{row['brand_id']}}">update</a></td>
+    		
+    	</tr>
+    	{% endfor %}
+  
+    
+		</table>
+	</form>
+</center>
+{% include 'footer.html'%}

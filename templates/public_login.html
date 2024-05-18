@@ -1,0 +1,57 @@
+{% include 'publicheader.html' %}
+
+
+<style>
+	::placeholder {
+	  color: white;
+	  opacity: 1; /* Firefox */
+	}
+	
+	:-ms-input-placeholder { /* Internet Explorer 10-11 */
+	 color: white;
+	}
+	
+	::-ms-input-placeholder { /* Microsoft Edge */
+	 color: white;
+	}
+	input::placeholder {
+    font-weight: bold;
+    opacity: 0.5;
+    color: white;
+}
+	</style>
+
+			<!-- ======= Hero Section ======= -->
+
+			
+
+<section id="hero">
+    <div class="hero-container">
+      <h3>Welcome to <strong>PetZone</strong></h3>
+	  <h1>Login Here..</h1>
+      <form method="post">
+		<center>
+
+			<br>
+		<div>
+			<tr>
+				
+				<td><input type="text" name="uname" class="form-control" style="margin-bottom: 20px;width: 300px;background: transparent;color: white;" placeholder="Username" required></td>
+			
+				
+				<td><input type="password" name="pwd"class="form-control" style="margin-bottom: 20px;background: transparent;color: white;"required placeholder="Password"></td>
+			</tr>
+			<tr>
+				
+				<td colspan="2" align="center"><button type="submit" class="btn-get-started scrollto" style="background:transparent;" name="login" value="Login">LOGIN</button></td>
+			</tr>
+	    </div>
+</center>
+</form>
+      <!-- <a href="#about" class="btn-get-started scrollto">Get Started</a> -->
+    </div>
+  </section><!-- End Hero -->			
+    
+
+
+{% include 'footer.html' %}
