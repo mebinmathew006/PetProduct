@@ -1,0 +1,85 @@
+staff salary field venda,district field venam,email field venda athinu pakaram aanu username field.
+####
+same username ulla staff add aavumbo duplicate entry error kanikanu pakaram staff already exist flash message varnam.
+#####
+same vendor (username) add avvanind.
+####
+courier email field venda bcs username email same aanu.
+###
+
+same username ulla courier add aavumbo duplicate entry error kanikanu pakaram courier already exist flash message varnam.
+##
+
+inactive courier can login should not be.
+###
+
+same category is adding.
+###
+
+inactive category can be shown in the subcategory category dropdown should not be like that.
+###
+
+same subcategory adding.
+###
+
+customer il complaint module venda.
+###
+
+customeril view payment and bill(pdf) aayitt venam.
+###
+
+
+type and brand module missing, it is mentioned in the document.
+
+###
+
+stock field not needed when adding item.
+###
+
+profit percentage field should be added in add item.
+##
+
+product expiry date field should be added in add item.
+##
+
+stock should be initially 0 in view item when added first and should be incremented according to the quantity purchased.
+##
+
+product added date should be shown in view item according to current date.
+
+product  name manually entering field and product image adding filed in manage purchase is unwanted.pl remove.
+###
+
+selling price should be (profitpercentage*costprice)+costprice.
+###	
+
+different cost prrice purchase of same product  should be shown as seperate fields in confirm and view purchase.
+
+vendor name should be shown on confirm purchase and view purchase.
+###
+
+there is no view customer and view purchase and view payment.
+###
+
+tthere is no need of complaint module.remove it.
+##
+
+cuustomer report,purchase report,staff report needed.
+###
+
+inactive items are shown in customer product page.
+###
+
+add to cart button aayitt venam.
+####
+
+selling price should be shown in cust product page and add to cart.
+###
+
+customer complaint module venda.
+###
+
+customer view payment and bill(pdf) aayitt venam.
+###
+
+two customer problem.
